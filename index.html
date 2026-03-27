@@ -401,7 +401,7 @@
         
         <!-- colA + colB: horizontal on mobile, stacked on desktop -->
         <div class="flex flex-row gap-4 w-full lg:w-1/3">
-
+           
             <!-- Column A -->
             <div class="logo-slot-wrap flex-1" id="colA">
                 <div class="logo-slot"><img src="recruiters/Asset 305@2x.png" alt="Logo"></div>
@@ -420,11 +420,20 @@
 
         <div class="flex flex-col gap-4 w-full lg:w-2/3">
             
-            <div class="border border-[#e1a336] p-4 flex items-center justify-center h-full min-h-[120px]"></div>
+            <div class="border border-[#e1a336] p-4 flex flex-col h-full min-h-[120px] overflow-hidden">
+                <p class="text-xs font-bold text-[#3e2218] uppercase tracking-wide mb-2 text-center">International Collaborations</p>
+                <div class="flex-1 overflow-hidden flex items-center"><div id="colIntl" style="display:flex;gap:24px;align-items:center;"></div></div>
+            </div>
 
-            <div class="border border-[#e1a336] p-4 flex items-center justify-center h-full min-h-[120px]"></div>
+            <div class="border border-[#e1a336] p-4 flex flex-col h-full min-h-[120px] overflow-hidden">
+                <p class="text-xs font-bold text-[#3e2218] uppercase tracking-wide mb-2 text-center">National Collaborations</p>
+                <div class="flex-1 overflow-hidden flex items-center"><div id="colNatl" style="display:flex;gap:24px;align-items:center;"></div></div>
+            </div>
 
-            <div class="border border-[#e1a336] p-4 flex items-center justify-center h-full min-h-[120px]"></div>
+            <div class="border border-[#e1a336] p-4 flex flex-col h-full min-h-[120px] overflow-hidden">
+                <p class="text-xs font-bold text-[#3e2218] uppercase tracking-wide mb-2 text-center">Memberships</p>
+                <div class="flex-1 overflow-hidden flex items-center"><div id="colMemb" style="display:flex;gap:24px;align-items:center;"></div></div>
+            </div>
 
         </div>
     </div>
@@ -773,74 +782,174 @@
 <script>
 (function () {
     var colA = [
-        'recruiters/Asset 305@2x.png','recruiters/Asset 306@2x.png',
-        'recruiters/Asset 307@2x.png','recruiters/Asset 308@2x.png',
-        'recruiters/Asset 309@2x.png','recruiters/Asset 310@2x.png',
-        'recruiters/Asset 311@2x.png','recruiters/Asset 312@2x.png',
-        'recruiters/Asset 313@2x.png','recruiters/Asset 314@2x.png',
-        'recruiters/Asset 315@2x.png','recruiters/Asset 316@2x.png'
+        'recruiters/Asset 1@2x.webp','recruiters/Asset 2@2x.webp',
+        'recruiters/Asset 3@2x.webp','recruiters/Asset 4@2x.webp',
+        'recruiters/Asset 5@2x.webp','recruiters/Asset 6@2x.webp',
+        'recruiters/Asset 7@2x.webp','recruiters/Asset 8@2x.webp',
+        'recruiters/Asset 9@2x.webp','recruiters/Asset 10@2x.webp',
+        'recruiters/Asset 11@2x.webp','recruiters/Asset 12@2x.webp',
+        'recruiters/Asset 13@2x.webp','recruiters/Asset 14@2x.webp',
+        'recruiters/Asset 15@2x.webp','recruiters/Asset 16@2x.webp',
+        'recruiters/Asset 17@2x.webp','recruiters/Asset 18@2x.webp',
+        'recruiters/Asset 19@2x.webp','recruiters/Asset 20@2x.webp',
+        'recruiters/Asset 21@2x.webp','recruiters/Asset 22@2x.webp',
+        'recruiters/Asset 23@2x.webp','recruiters/Asset 24@2x.webp',
+        'recruiters/Asset 25@2x.webp','recruiters/Asset 26@2x.webp',
+        'recruiters/Asset 27@2x.webp','recruiters/Asset 28@2x.webp',
+        'recruiters/Asset 29@2x.webp','recruiters/Asset 30@2x.webp',
+        'recruiters/Asset 31@2x.webp','recruiters/Asset 32@2x.webp',
+        'recruiters/Asset 33@2x.webp','recruiters/Asset 34@2x.webp',
+        'recruiters/Asset 35@2x.webp','recruiters/Asset 36@2x.webp',
+        'recruiters/Asset 37@2x.webp','recruiters/Asset 38@2x.webp',
+        'recruiters/Asset 39@2x.webp','recruiters/Asset 40@2x.webp',
+        'recruiters/Asset 41@2x.webp','recruiters/Asset 42@2x.webp',
+        'recruiters/Asset 43@2x.webp','recruiters/Asset 44@2x.webp',
+        'recruiters/Asset 45@2x.webp','recruiters/Asset 46@2x.webp',
+        'recruiters/Asset 47@2x.webp','recruiters/Asset 48@2x.webp',
+        'recruiters/Asset 49@2x.webp','recruiters/Asset 50@2x.webp',
+        'recruiters/Asset 51@2x.webp','recruiters/Asset 52@2x.webp',
+        'recruiters/Asset 53@2x.webp','recruiters/Asset 54@2x.webp',
+        'recruiters/Asset 55@2x.webp','recruiters/Asset 56@2x.webp',
+        'recruiters/Asset 57@2x.webp','recruiters/Asset 58@2x.webp',
+        'recruiters/Asset 59@2x.webp','recruiters/Asset 60@2x.webp'
     ];
     var colB = [
-        'recruiters/Asset 317@2x.png','recruiters/Asset 318@2x.png',
-        'recruiters/Asset 319@2x.png','recruiters/Asset 320@2x.png',
-        'recruiters/Asset 321@2x.png','recruiters/Asset 322@2x.png',
-        'recruiters/Asset 323@2x.png','recruiters/Asset 324@2x.png',
-        'recruiters/Asset 325@2x.png','recruiters/Asset 326@2x.png',
-        'recruiters/Asset 327@2x.png','recruiters/Asset 328@2x.png'
+        'recruiters/Asset 60@2x.webp','recruiters/Asset 59@2x.webp',
+        'recruiters/Asset 58@2x.webp','recruiters/Asset 57@2x.webp',
+        'recruiters/Asset 56@2x.webp','recruiters/Asset 55@2x.webp',
+        'recruiters/Asset 54@2x.webp','recruiters/Asset 53@2x.webp',
+        'recruiters/Asset 52@2x.webp','recruiters/Asset 51@2x.webp',
+        'recruiters/Asset 50@2x.webp','recruiters/Asset 49@2x.webp',
+        'recruiters/Asset 48@2x.webp','recruiters/Asset 47@2x.webp',
+        'recruiters/Asset 46@2x.webp','recruiters/Asset 45@2x.webp',
+        'recruiters/Asset 44@2x.webp','recruiters/Asset 43@2x.webp',
+        'recruiters/Asset 42@2x.webp','recruiters/Asset 41@2x.webp',
+        'recruiters/Asset 40@2x.webp','recruiters/Asset 39@2x.webp',
+        'recruiters/Asset 38@2x.webp','recruiters/Asset 37@2x.webp',
+        'recruiters/Asset 36@2x.webp','recruiters/Asset 35@2x.webp',
+        'recruiters/Asset 34@2x.webp','recruiters/Asset 33@2x.webp',
+        'recruiters/Asset 32@2x.webp','recruiters/Asset 31@2x.webp',
+        'recruiters/Asset 30@2x.webp','recruiters/Asset 29@2x.webp',
+        'recruiters/Asset 28@2x.webp','recruiters/Asset 27@2x.webp',
+        'recruiters/Asset 26@2x.webp','recruiters/Asset 25@2x.webp',
+        'recruiters/Asset 24@2x.webp','recruiters/Asset 23@2x.webp',
+        'recruiters/Asset 22@2x.webp','recruiters/Asset 21@2x.webp',
+        'recruiters/Asset 20@2x.webp','recruiters/Asset 19@2x.webp',
+        'recruiters/Asset 18@2x.webp','recruiters/Asset 17@2x.webp',
+        'recruiters/Asset 16@2x.webp','recruiters/Asset 15@2x.webp',
+        'recruiters/Asset 14@2x.webp','recruiters/Asset 13@2x.webp',
+        'recruiters/Asset 12@2x.webp','recruiters/Asset 11@2x.webp',
+        'recruiters/Asset 10@2x.webp','recruiters/Asset 9@2x.webp',
+        'recruiters/Asset 8@2x.webp','recruiters/Asset 7@2x.webp',
+        'recruiters/Asset 6@2x.webp','recruiters/Asset 5@2x.webp',
+        'recruiters/Asset 4@2x.webp','recruiters/Asset 3@2x.webp',
+        'recruiters/Asset 2@2x.webp','recruiters/Asset 1@2x.webp'
     ];
+
+    function initMarquee(containerId, logos) {
+        var container = document.getElementById(containerId);
+        if (!container) return;
+        var track = document.createElement('div');
+        track.style.cssText = 'display:flex;gap:24px;align-items:center;will-change:transform;';
+        var imgs = logos.concat(logos);
+        imgs.forEach(function(src) {
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Logo';
+            img.style.cssText = 'height:56px;width:auto;max-width:120px;object-fit:contain;flex-shrink:0;';
+            track.appendChild(img);
+        });
+        container.innerHTML = '';
+        container.style.overflow = 'hidden';
+        container.appendChild(track);
+        var pos = 0;
+        var halfW;
+        function step() {
+            if (!halfW) {
+                halfW = track.scrollWidth / 2;
+            }
+            pos += 0.5;
+            if (pos >= halfW) pos = 0;
+            track.style.transform = 'translateX(-' + pos + 'px)';
+            requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
+    }
 
     function initColumn(wrapId, logos) {
         var wrap = document.getElementById(wrapId);
         if (!wrap) return;
-
-        var slotCount = window.innerWidth < 768 ? 3 : 5;
-        var slotH = wrap.querySelector('.logo-slot').offsetHeight + 20; // slot height + gap
-
-        // Build a track inside the wrap
+        var slotH = 70, gap = 20;
+        var visible = window.innerWidth < 768 ? 3 : 5;
+        var fixedH = visible * slotH + (visible - 1) * gap;
+        wrap.style.cssText = wrap.style.cssText + ';overflow:hidden;height:' + fixedH + 'px;display:block;padding:0;';
         var track = document.createElement('div');
-        track.className = 'logo-slot-track';
-
-        // Fill track with all logos + clone first 4 for seamless loop
-        var extended = logos.concat(logos.slice(0, slotCount));
-        extended.forEach(function (src) {
+        track.style.cssText = 'display:flex;flex-direction:column;gap:' + gap + 'px;align-items:center;will-change:transform;';
+        logos.concat(logos).forEach(function(src) {
             var slot = document.createElement('div');
-            slot.className = 'logo-slot';
+            slot.style.cssText = 'width:8.75rem;height:' + slotH + 'px;position:relative;flex-shrink:0;';
             var img = document.createElement('img');
-            img.src = src;
-            img.alt = 'Logo';
+            img.src = src; img.alt = 'Logo';
+            img.style.cssText = 'width:100%;height:100%;object-fit:contain;position:absolute;top:0;left:0;';
             slot.appendChild(img);
             track.appendChild(slot);
         });
-
-        // Clear original slots and insert track
         wrap.innerHTML = '';
         wrap.appendChild(track);
-
-        // Set wrap height to show exactly 4 slots
-        wrap.style.height = (slotH * slotCount) + 'px';
-        wrap.style.alignItems = 'center';
-
-        var current = 0;
-        var total = logos.length;
-
-        setInterval(function () {
-            current += slotCount;
-            track.style.transition = 'transform 0.5s cubic-bezier(.4,0,.2,1)';
-            track.style.transform = 'translateY(-' + (current * slotH) + 'px)';
-
-            if (current >= total) {
-                setTimeout(function () {
-                    track.style.transition = 'none';
-                    current = 0;
-                    track.style.transform = 'translateY(0)';
-                }, 520);
-            }
-        }, 2000);
+        var pos = 0, halfH = logos.length * (slotH + gap);
+        function step() {
+            pos += 0.5;
+            if (pos >= halfH) pos = 0;
+            track.style.transform = 'translateY(-' + pos + 'px)';
+            requestAnimationFrame(step);
+        }
+        requestAnimationFrame(step);
     }
 
     window.addEventListener('load', function () {
         initColumn('colA', colA);
         initColumn('colB', colB);
+
+        initMarquee('colIntl', [
+            'International Collabs/Asset 2@2x.webp',
+            'International Collabs/Asset 3@2x.webp',
+            'International Collabs/Asset 4@2x.webp',
+            'International Collabs/Asset 5@2x.webp',
+            'International Collabs/Asset 6@2x.webp',
+            'International Collabs/image-0-74cd66d53b2ac7ae71ff32a163ac0c23.png',
+            'International Collabs/Politecnico de Milano.png',
+            'International Collabs/UAL-LOGO.jpg',
+            'International Collabs/university_of_Nottingham.png'
+        ]);
+
+        initMarquee('colNatl', [
+            'National Collaborations/Asset 1@2x.webp',
+            'National Collaborations/Asset 2@2x.webp',
+            'National Collaborations/Asset 3@2x.webp',
+            'National Collaborations/Asset 4@2x.webp',
+            'National Collaborations/Asset 5@2x.webp',
+            'National Collaborations/Asset 6@2x.webp',
+            'National Collaborations/Asset 7@2x.webp',
+            'National Collaborations/Asset 8@2x.webp',
+            'National Collaborations/Asset 11@2x.webp',
+            'National Collaborations/Asset 12@2x.webp',
+            'National Collaborations/Asset 13@2x.webp',
+            'National Collaborations/Asset 14@2x.webp',
+            'National Collaborations/CDSA-logo.webp',
+            'National Collaborations/makeintern.webp',
+            'National Collaborations/Nipam.webp'
+        ]);
+
+        initMarquee('colMemb', [
+            'Memberships/Asset 15@2x.webp',
+            'Memberships/Asset 16@2x.webp',
+            'Memberships/Asset 18@2x.webp',
+            'Memberships/Asset 19@2x.webp',
+            'Memberships/Asset 20@2x.webp',
+            'Memberships/Asset 6@2x.webp',
+            'Memberships/Asset 7@2x.webp',
+            'Memberships/ccf-logo.webp'
+        ]);
     });
 })();
 </script>
