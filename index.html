@@ -1,0 +1,848 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>TSAP - M.Arch Real Estate Development</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        /* ============================================
+           FLUID SCALING — reference width 1440px
+           1vw at 1440px = 14.4px, so 1rem = 1vw * (desired_px / 14.4)
+           html font-size scales everything via rem
+           ============================================ */
+        html {
+            font-size: clamp(12px, 1.1111vw, 18px); /* 16px at 1440px, scales down/up */
+        }
+
+        :root {
+            --hero-m-color: #ecaa3d;
+            --hero-arch-color: #ecaa3d;
+            --hero-sub-color: #3e2218;
+            --hero-years-color: #3e2218;
+            --hero-ay-color: #3e2218;
+        }
+
+        body { font-family: 'Noto Sans', sans-serif; }
+        html, body { overflow-x: hidden; }
+        .serif { font-family: 'Noto Sans', sans-serif; }
+
+        .hero-section {
+            background-image: url('assets/herobg.png');
+            background-size: cover;
+            background-position: center center;
+            height: 100vh;
+            max-height: 100vh;
+            overflow: hidden;
+        }
+        .vertical-text {
+            writing-mode: vertical-rl;
+            text-orientation: mixed;
+            transform: rotate(180deg);
+        }
+
+        /* Hero text — all in rem so they scale with html font-size */
+        .hero-m     { font-size: 10rem;   color: var(--hero-m-color); }
+        .hero-arch  { font-size: 6rem;   color: var(--hero-arch-color); }
+        .hero-sub   { font-size: 2.8rem; line-height: 1; color: var(--hero-sub-color); }
+        .hero-years { font-size: 2.2rem; line-height: 1; color: var(--hero-years-color); }
+        .hero-ay    { font-size: 2.2rem; line-height: 1; color: var(--hero-ay-color); }
+
+        /* Logo fade-scale swap animation */
+        .logo-slot-wrap {
+            border: 1px solid #e1a336;
+            padding: 1rem;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+            align-items: center;
+        }
+        .logo-slot {
+            width: 8.75rem;  /* 140px at 1440 */
+            height: 4.375rem; /* 70px at 1440 */
+            position: relative;
+        }
+        .logo-slot img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            position: absolute;
+            top: 0; left: 0;
+        }
+        @keyframes fadeScaleIn {
+            0%   { opacity: 0; transform: scale(0.5) rotate(-6deg); }
+            60%  { opacity: 1; transform: scale(1.08) rotate(1deg); }
+            100% { opacity: 1; transform: scale(1) rotate(0deg); }
+        }
+        @keyframes fadeScaleOut {
+            0%   { opacity: 1; transform: scale(1) rotate(0deg); }
+            100% { opacity: 0; transform: scale(0.4) rotate(6deg); }
+        }
+        .anim-in  { animation: fadeScaleIn  0.55s cubic-bezier(.4,0,.2,1) forwards; }
+        .anim-out { animation: fadeScaleOut 0.4s  ease-in               forwards; }
+
+        .flip-card { perspective: 62.5rem; cursor: pointer; }
+        .flip-card-inner { position: relative; width: 100%; transition: transform 0.6s; transform-style: preserve-3d; }
+        .flip-card:hover .flip-card-inner { transform: rotateY(180deg); }
+        .flip-card-front, .flip-card-back { backface-visibility: hidden; }
+        .flip-card-back { position: absolute; top: 0; left: 0; width: 100%; transform: rotateY(180deg); }
+
+        /* Accreditation/Rankings row offsets — scale with viewport */
+        .accred-row  { margin-left:  clamp(-16rem, -22vw, -6rem); }
+        .ranking-row { margin-right: clamp(-20rem, -28vw, -8rem); }
+        .about-indent  { margin-left: clamp(-5rem, -7vw, -2rem); }
+        @media (max-width: 767px) {
+            .accred-row  { margin-left: 0; }
+            .ranking-row { margin-right: 0; }
+            .about-indent { margin-left: 0; }
+            [style*="font-size:clamp(1.5rem,2.5vw,3rem)"],
+            [style*="font-size:clamp(1.5rem, 2.5vw, 3rem)"] {
+                font-size: 2rem !important;
+            }
+        }
+    </style>
+</head>
+<body class="bg-white text-[#2e1a10] overflow-x-hidden">
+
+    <!-- MOBILE HERO SECTION -->
+    <section class="relative w-full max-w-[480px] mx-auto min-h-screen flex flex-col font-sans overflow-hidden border-x border-gray-200 shadow-sm md:hidden"
+             style="background-image: url('assets/TSAP_Landing Page_Hero Image_Mobile.webp'); background-size: cover; background-position: center top;">
+
+        <header class="relative z-10 bg-white shadow-sm">
+            <div class="flex items-center justify-between px-4 py-3">
+                <img src="assets/logo.png" alt="TSAP Logo" class="h-14 w-90 object-contain">
+                <button onclick="document.getElementById('mobile-social-menu').classList.toggle('hidden')" class="p-2 rounded-md text-gray-700 hover:bg-gray-100 transition-colors">
+                    <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+                </button>
+            </div>
+            <div id="mobile-social-menu" class="hidden flex flex-col gap-3 px-4 py-3 border-t border-gray-100 bg-white">
+                <a href="#" class="flex items-center gap-3">
+                    <img src="assets/whatsapp.png" alt="WhatsApp" class="h-8 w-8 object-contain">
+                    <span class="text-sm font-medium text-gray-700">+91 9321656571</span>
+                </a>
+                <a href="mailto:tsap@thakureducation.org" class="flex items-center gap-3">
+                    <img src="assets/email.png" alt="Email" class="h-8 w-8 object-contain opacity-80">
+                    <span class="text-sm font-medium text-gray-700">tsap@thakureducation.org</span>
+                </a>
+                <a href="tel:02228844099" class="flex items-center gap-3">
+                    <img src="assets/call.png" alt="Call" class="h-8 w-8 object-contain opacity-80">
+                    <span class="text-sm font-medium text-gray-700">022 2884 4099 / 022 67208001</span>
+                </a>
+            </div>
+        </header>
+
+        <main class="relative z-10 flex-1 flex flex-col pt-8 px-4 pb-10">
+
+            <div class="mb-6 px-1">
+                <h1 class="text-[42px] font-extrabold text-[#c0913c] leading-none tracking-tight shadow-sm" style="font-family: 'Times New Roman', serif;">
+                    M.ARCH
+                </h1>
+                <h2 class="text-[22px] font-bold text-gray-600 leading-snug mt-1">
+                    (Real Estate Development)
+                </h2>
+                <div class="mt-2">
+                    <p class="text-[17px] font-semibold text-gray-500 uppercase tracking-wide">2 Years</p>
+                    <p class="text-[17px] font-semibold text-gray-500 uppercase tracking-wide">AY. 2026-27</p>
+                </div>
+            </div>
+
+            <div class="flex-1 min-h-[280px]"></div>
+
+            <div class="bg-white rounded-3xl p-6 shadow-[0_15px_40px_rgba(0,0,0,0.08)] border border-gray-100 w-full relative z-20">
+                <h3 class="text-center text-[15px] font-semibold text-black mb-5 tracking-wide">
+                    ENQUIRE NOW FOR 2026-28
+                </h3>
+
+                <form class="space-y-3.5">
+                    <input type="text" placeholder="Enter Name *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-500 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-200 transition-all" required>
+
+                    <input type="email" placeholder="Enter Email Address *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-500 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-200 transition-all" required>
+
+                    <div class="flex border border-gray-300 rounded-lg overflow-hidden focus-within:border-gray-500 focus-within:ring-1 focus-within:ring-gray-200 transition-all">
+                        <span class="bg-gray-100/50 px-3 py-2.5 text-sm font-medium text-gray-700 border-r border-gray-300 flex items-center shrink-0">+91</span>
+                        <input type="tel" placeholder="Enter Mobile Number *" class="w-full px-3 py-2.5 text-sm text-gray-800 placeholder-gray-500 outline-none bg-transparent" required>
+                    </div>
+
+                    <div class="relative">
+                        <select class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 outline-none appearance-none bg-white focus:border-gray-500 transition-all" required>
+                            <option value="" disabled selected hidden>Select State *</option>
+                            <option value="mh">Maharashtra</option>
+                            <option value="dl">Delhi</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-gray-500 font-bold">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+
+                    <div class="relative">
+                        <select class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 outline-none appearance-none bg-white focus:border-gray-500 transition-all" required>
+                            <option value="" disabled selected hidden>Select City *</option>
+                            <option value="mum">Mumbai</option>
+                            <option value="pun">Pune</option>
+                        </select>
+                        <div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3.5 text-gray-500 font-bold">
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 9l-7 7-7-7"></path></svg>
+                        </div>
+                    </div>
+
+                    <div class="flex border border-gray-300 rounded-lg overflow-hidden focus-within:border-gray-500 transition-all">
+                        <input type="text" placeholder="Captcha" class="w-full px-3.5 py-2.5 text-sm text-gray-800 placeholder-gray-500 outline-none border-r border-gray-300 bg-transparent" required>
+                        <div class="bg-gray-100/80 px-4 py-2 flex items-center justify-center gap-2 shrink-0 min-w-[100px]">
+                            <span id="mobile-captcha-text" class="font-mono text-sm tracking-widest text-gray-800">a95f00</span>
+                            <button type="button" onclick="refreshMobileCaptcha()" class="text-gray-500 hover:text-gray-800 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 pt-1.5 pb-1">
+                        <input type="checkbox" id="mobile-terms" class="mt-0.5 shrink-0 w-[18px] h-[18px] border-2 border-gray-400 rounded-md checked:bg-[#c01020] checked:border-transparent cursor-pointer" required>
+                        <label for="mobile-terms" class="text-[12px] leading-tight text-black cursor-pointer">
+                            I authorize Thakur School of Architecture &amp; Planning to contact me with updates via Email/SMS/WhatsApp/Call.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#cc0a12] text-white font-semibold rounded-full py-3.5 mt-2 text-[15px] tracking-wide shadow-md hover:bg-[#a5080e] transition-colors uppercase">
+                        SUBMIT
+                    </button>
+                </form>
+            </div>
+
+        </main>
+    </section>
+    <!-- END MOBILE HERO SECTION -->
+
+    <!-- HERO SECTION (DESKTOP) -->
+    <section class="hero-section flex-col hidden md:flex">
+
+        <header class="flex flex-col md:flex-row items-center justify-between px-6 py-4 md:px-12 max-w-[1600px] mx-auto w-full">
+            <div class="flex items-center mb-4 md:mb-0">
+                <img src="assets/logo.png" alt="TSAP Logo" style="height:clamp(4rem,7vw,7rem);" class="object-contain">
+            </div>
+
+            <div class="text-center md:text-right flex-1 px-4"></div>
+
+            <div class="flex gap-4 mt-4 md:mt-0">
+                <a href="#"><img src="assets/whatsapp.png" alt="WA" style="width:clamp(2.5rem,3.5vw,3.5rem);height:clamp(2.5rem,3.5vw,3.5rem);"></a>
+                <a href="#"><img src="assets/email.png" alt="Email" style="width:clamp(2.5rem,3.5vw,3.5rem);height:clamp(2.5rem,3.5vw,3.5rem);" class="opacity-80"></a>
+                <a href="#"><img src="assets/call.png" alt="Call" style="width:clamp(2.5rem,3.5vw,3.5rem);height:clamp(2.5rem,3.5vw,3.5rem);" class="opacity-80"></a>
+            </div>
+        </header>
+
+        <main class="flex-1 flex flex-col lg:flex-row items-start justify-end px-6 md:px-8 py-6 relative max-w-[1600px] mx-auto w-full gap-8">
+
+            <div class="w-full lg:w-1/2 -mt-2 md:-mt-2">
+                <h1 class="font-bold leading-none" style="text-shadow: 4px 4px 10px rgba(0,0,0,0.6), 2px 2px 4px rgba(0,0,0,0.4);">
+                    <span class="hero-m">M.</span><span class="hero-arch">ARCH</span>
+                </h1>
+                <div class="mt-1">
+                    <h3 class="hero-sub font-semibold">(Real Estate Development)</h3>
+                    <p class="hero-years font-bold">2 YEARS</p>
+                    <p class="hero-ay font-bold" style="margin-top:1.5rem;">AY. 2026-27</p>
+                </div>
+            </div>
+
+            <div class="w-full mt-12 lg:mt-0 bg-white rounded-3xl border border-gray-100 shadow-[0_15px_40px_rgba(0,0,0,0.08)] lg:mr-4 xl:mr-8 lg:ml-auto" style="max-width:clamp(16rem,22vw,22rem);padding:clamp(1rem,1.5vw,1.5rem);">
+                <h3 class="text-center text-[15px] font-semibold text-black mb-5 tracking-wide">ENQUIRE NOW FOR 2026-28</h3>
+
+                <form class="space-y-3.5">
+                    <input type="text" placeholder="Enter Name *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-500 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-200 transition-all" required>
+
+                    <input type="email" placeholder="Enter Email Address *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-500 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-200 transition-all" required>
+
+                    <div class="flex border border-gray-300 rounded-lg overflow-hidden focus-within:border-gray-500 focus-within:ring-1 focus-within:ring-gray-200 transition-all">
+                        <span class="bg-gray-100/50 px-3 py-2.5 text-sm font-medium text-gray-700 border-r border-gray-300 flex items-center shrink-0">+91</span>
+                        <input type="tel" placeholder="Enter Mobile Number *" class="w-full px-3 py-2.5 text-sm text-gray-800 placeholder-gray-500 outline-none bg-transparent" required>
+                    </div>
+
+                    <input type="text" placeholder="Enter State *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-500 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-200 transition-all" required>
+
+                    <input type="text" placeholder="Enter City *" class="w-full px-3.5 py-2.5 border border-gray-300 rounded-lg text-sm text-gray-800 placeholder-gray-500 outline-none focus:border-gray-500 focus:ring-1 focus:ring-gray-200 transition-all" required>
+
+                    <div class="flex border border-gray-300 rounded-lg overflow-hidden focus-within:border-gray-500 transition-all">
+                        <input type="text" placeholder="Captcha" class="w-full px-3.5 py-2.5 text-sm text-gray-800 placeholder-gray-500 outline-none border-r border-gray-300 bg-transparent" required>
+                        <div class="bg-gray-100/80 px-4 py-2 flex items-center justify-center gap-2 shrink-0 min-w-[100px]">
+                            <span class="font-mono text-sm tracking-widest text-gray-800">a95f00</span>
+                            <button type="button" class="text-gray-500 hover:text-gray-800 transition-colors">
+                                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 4v5h.582m15.356 2A8.001 8.001 0 004.582 9m0 0H9m11 11v-5h-.581m0 0a8.003 8.003 0 01-15.357-2m15.357 2H15"></path></svg>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-start gap-2.5 pt-1.5 pb-1">
+                        <input type="checkbox" id="terms" class="mt-0.5 shrink-0 w-[18px] h-[18px] border-2 border-gray-400 rounded-md checked:bg-[#c01020] checked:border-transparent cursor-pointer" required>
+                        <label for="terms" class="text-[12px] leading-tight text-black cursor-pointer">
+                            I authorize Thakur School of Architecture &amp; Planning to contact me with updates via Email/SMS/WhatsApp/Call.
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full bg-[#cc0a12] text-white font-semibold rounded-full py-3.5 mt-2 text-[15px] tracking-wide shadow-md hover:bg-[#a5080e] transition-colors uppercase">
+                        SUBMIT
+                    </button>
+                </form>
+            </div>
+
+        </main>
+
+    </section>
+    <!-- END HERO SECTION -->
+ <div class="w-full h-1 bg-[#3e2218] relative z-20"></div>
+    <!-- ADD MORE SECTIONS BELOW -->
+
+    <!-- SECTION 2 -->
+  <section class="relative w-full min-h-screen overflow-hidden flex items-center py-8">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="assets/2.png" alt="TSAP Building Background" class="w-full h-full object-cover object-left opacity-100 md:opacity-100" style="opacity:1;" id="sec2bg">
+        <div class="absolute inset-0 bg-white/80 md:hidden"></div>
+    </div>
+
+    <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex justify-end">
+        
+        <div class="w-full lg:w-[65%] xl:w-[55%] flex flex-col gap-10">
+            
+            <!-- Accreditation & Rankings -->
+            <div class="flex flex-col gap-6 w-full mb-4">
+                <div class="accred-row flex flex-col md:flex-row md:items-center gap-3 w-full">
+                    <div class="w-fit shrink-0">
+                        <h2 class="text-[#f7a016] max-md:text-[#ecaa3d] font-bold uppercase tracking-wide" style="font-size:clamp(1.5rem,2.5vw,3rem);">Accreditation</h2>
+                        <div class="h-[2px] bg-[#2e1a10] w-full md:hidden"></div>
+                    </div>
+                    <div class="bg-white px-2 py-3 rounded flex items-center gap-4 flex-nowrap">
+                        <img src="ranking&accreditaions/Asset 4.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Accreditation 1">
+                        <img src="ranking&accreditaions/Asset 5.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Accreditation 2">
+                        <img src="ranking&accreditaions/Asset 6.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Accreditation 3">
+                        <img src="ranking&accreditaions/Asset 7.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Accreditation 4">
+                        <img src="ranking&accreditaions/Council_of_Architecture_logo copy.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Council of Architecture">
+                        <img src="ranking&accreditaions/dte_logo.tif.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="DTE">
+                    </div>
+                </div>
+                <div class="ranking-row flex flex-col md:flex-row-reverse md:items-center gap-3 w-full">
+                    <div class="w-fit shrink-0 md:flex md:items-center md:gap-3">
+                        <h2 class="text-[#f7a016] max-md:text-[#ecaa3d] font-bold uppercase tracking-wide" style="font-size:clamp(1.5rem,2.5vw,3rem);">Rankings</h2>
+                        <div class="h-[2px] bg-[#2e1a10] w-full md:hidden"></div>
+                        <div class="hidden md:block w-[2px] bg-[#2e1a10] self-stretch"></div>
+                    </div>
+                    <div class="bg-white px-5 py-3 rounded flex items-center gap-4 flex-nowrap">
+                        <img src="ranking&accreditaions/ranking1.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Ranking 1">
+                        <img src="ranking&accreditaions/ranking2.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Ranking 2">
+                        <img src="ranking&accreditaions/ranking3.png" style="height:clamp(3rem,5vw,5rem);" class="w-auto object-contain" alt="Ranking 3">
+                    </div>
+                </div>
+            </div>
+
+            <!-- About Us -->
+            <div class="about-indent pl-6 mt-2 md:bg-transparent md:rounded-none md:shadow-none md:border-none bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100 p-4 md:p-0">
+                <div class="w-fit mb-4">
+                    <h2 class="text-[#f7a016] font-bold tracking-wide uppercase" style="font-size:clamp(1.5rem,2.5vw,3rem);">About Us</h2>
+                    <div class="h-[2px] bg-[#2e1a10] w-full"></div>
+                </div>
+                <div class="space-y-4">
+                    <p class="leading-relaxed text-sm md:text-[15px] text-[#2e1a10] text-justify">
+                        <strong class="text-[#2e1a10]">Thakur School of Architecture and Planning (TSAP)</strong> was established in 2014 to nurture environmentally conscious and socially responsible architects. <strong class="text-[#2e1a10]">The institute is approved by the Council of Architecture, AICTE, DTE, the Government of Maharashtra, and is affiliated with the University of Mumbai. TSAP is an unaided Hindi Linguistic Minority institution</strong> that offers a multidisciplinary approach, integrating design, technology, environment, and society to provide students with comprehensive knowledge and practical expertise.
+                    </p>
+                    <p class="leading-relaxed text-sm md:text-[15px] text-[#2e1a10] text-justify">
+                        TSAP offers rigorous architectural education focused on sustainable design, advanced construction techniques, urban planning, and innovative studio practice. With state-of-the-art facilities and strong industry and international collaborations, the school provides research-driven learning, close mentorship, and opportunities for students to develop into skilled architects capable of shaping the built environment responsibly and creatively.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Vision -->
+            <div class="mt-2 md:bg-transparent md:rounded-none md:shadow-none md:border-none bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100 p-4 md:p-0" style="padding-left:clamp(1rem,3vw,4rem);">
+                <div class="w-fit mb-4">
+                    <h3 class="text-[#f7a016] font-bold tracking-wide uppercase" style="font-size:clamp(1.5rem,2.5vw,3rem);">Vision</h3>
+                    <div class="h-[2px] bg-[#2e1a10] w-full"></div>
+                </div>
+                <p class="leading-relaxed text-sm md:text-[15px] text-[#2e1a10] text-justify">
+                    The Institute aspires to emerge as a distinguished Institute known to facilitate and nurture competent, innovative and Creative professionals that are socially responsible–through value based education.
+                </p>
+            </div>
+
+            <!-- Mission -->
+            <div class="md:bg-transparent md:rounded-none md:shadow-none md:border-none bg-white/70 backdrop-blur-sm rounded-2xl shadow-sm border border-gray-100 p-4 md:p-0" style="margin-top:3.75rem;padding-left:clamp(0.75rem,2.5vw,2.75rem);">
+                <div class="w-fit mb-4">
+                    <h3 class="text-[#f7a016] font-bold tracking-wide uppercase" style="font-size:clamp(1.5rem,2.5vw,3rem);">Mission</h3>
+                    <div class="h-[2px] bg-[#2e1a10] w-full"></div>
+                </div>
+                <p class="leading-relaxed text-sm md:text-[15px] text-[#2e1a10] mb-3 text-justify">
+                    To emerge as a pioneering Institute. To facilitate and nurture virtues of Entrepreneurship, Managerial Skills, Leadership and Research attitude.
+                </p>
+                <p class="leading-relaxed text-sm md:text-[15px] text-[#2e1a10] text-justify">
+                    To develop competency in application of appropriate technologies and affordable solutions, that are Socially aware, Environmentally Responsible while meeting the challenge of serving the masses.
+                </p>
+            </div>
+
+        </div>
+    </div>
+    
+</section>
+ <div class="h-0.5 bg-[#3e2218] relative z-20" style="margin-right: 5%;"></div>
+  <!-- SECTION 3 -->
+  <section class="relative w-full py-6 lg:py-10" style="isolation: isolate;">
+
+    <div class="absolute inset-0 z-0">
+        <img src="assets/3.png" alt="TSAP Background" class="w-full h-full object-cover">
+    </div>
+
+    <div class="relative z-10 w-full max-w-[1400px] mx-auto px-4 md:px-8 flex flex-col gap-16 pt-2">
+
+        <!-- Recruiters & Collaborators -->
+        <div class="w-fit mx-auto mb-1 text-center">
+            <h2 class="text-[#ecaa3d] font-bold tracking-wide uppercase" style="font-size:clamp(1.5rem,2.5vw,3rem);">Recruiters &amp; Collaborators</h2>
+            <div class="h-[2px] bg-[#3e2218] w-full"></div>
+        </div>
+       <div class="bg-white p-6 md:p-10 rounded-lg shadow-2xl">
+    
+    <div class="flex flex-col lg:flex-row gap-4 w-full">
+        
+        <!-- colA + colB: horizontal on mobile, stacked on desktop -->
+        <div class="flex flex-row gap-4 w-full lg:w-1/3">
+
+            <!-- Column A -->
+            <div class="logo-slot-wrap flex-1" id="colA">
+                <div class="logo-slot"><img src="recruiters/Asset 305@2x.png" alt="Logo"></div>
+                <div class="logo-slot"><img src="recruiters/Asset 306@2x.png" alt="Logo"></div>
+                <div class="logo-slot"><img src="recruiters/Asset 307@2x.png" alt="Logo"></div>
+            </div>
+
+            <!-- Column B -->
+            <div class="logo-slot-wrap flex-1" id="colB">
+                <div class="logo-slot"><img src="recruiters/Asset 317@2x.png" alt="Logo"></div>
+                <div class="logo-slot"><img src="recruiters/Asset 318@2x.png" alt="Logo"></div>
+                <div class="logo-slot"><img src="recruiters/Asset 319@2x.png" alt="Logo"></div>
+            </div>
+
+        </div>
+
+        <div class="flex flex-col gap-4 w-full lg:w-2/3">
+            
+            <div class="border border-[#e1a336] p-4 flex items-center justify-center h-full min-h-[120px]"></div>
+
+            <div class="border border-[#e1a336] p-4 flex items-center justify-center h-full min-h-[120px]"></div>
+
+            <div class="border border-[#e1a336] p-4 flex items-center justify-center h-full min-h-[120px]"></div>
+
+        </div>
+    </div>
+</div>
+        <hr class="border-[#3e2218] border-t-2">
+
+        <!-- Why TSAP Asset + Campus Gallery in one viewport -->
+        <div class="flex flex-col gap-2">
+
+            <!-- Why TSAP Asset -->
+            <div class="w-full">
+                <img src="assets/Asset 346@2x.png" alt="Why TSAP" class="w-full h-auto block hidden md:block">
+                <img src="assets/Why TSAP Mobile@2x.webp" alt="Why TSAP" class="w-full h-auto block md:hidden">
+            </div>
+
+            <!-- Campus Gallery with Nav Buttons -->
+            <div style="position:relative; width:100%">
+                <!-- Prev Button -->
+                <button onclick="campusPrev()" style="position:absolute; left:-20px; top:50%; transform:translateY(-50%); z-index:99; background:#ecaa3d; border:none; border-radius:50%; width:44px; height:44px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                    <svg width="20" height="20" fill="none" stroke="#3e2218" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M15 19l-7-7 7-7"/></svg>
+                </button>
+
+                <div id="campusGallery" style="overflow:hidden; width:100%;">
+                    <!-- Mobile track -->
+                    <div class="md:hidden" style="overflow:hidden; width:100%;">
+                    <div id="campusTrackMobile" style="display:flex; transition:transform 0.4s ease; width:100%;">
+                        <div style="min-width:100%; display:grid; grid-template-columns:repeat(2,1fr); gap:4px;">
+                            <img src="gallery/Devanagri Calligraphy Workshop.jpg" alt="Devanagri Calligraphy Workshop" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Drafting Studio.jpg" alt="Drafting Studio" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Drawing Studios.jpg" alt="Drawing Studios" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Hands on Pottery Workshop.jpg" alt="Hands on Pottery Workshop" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                        </div>
+                        <div style="min-width:100%; display:grid; grid-template-columns:repeat(2,1fr); gap:4px;">
+                            <img src="gallery/Indoor Sports Facilities.jpg" alt="Indoor Sports Facilities" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Library.jpg" alt="Library" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Outdoor Sports Facilities 2.jpg" alt="Outdoor Sports Facilities 2" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Outdoor Sports Facilities.jpg" alt="Outdoor Sports Facilities" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                        </div>
+                        <div style="min-width:100%; display:grid; grid-template-columns:repeat(2,1fr); gap:4px;">
+                            <img src="gallery/Photo_1 (1).jpg" alt="Campus Photo 1" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Photo_2 (1).jpg" alt="Campus Photo 2" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Photo_3 (1).jpg" alt="Campus Photo 3" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Photo_4 (1).jpg" alt="Campus Photo 4" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                        </div>
+                        <div style="min-width:100%; display:grid; grid-template-columns:repeat(2,1fr); gap:4px;">
+                            <img src="gallery/Photo_5 (1).jpg" alt="Campus Photo 5" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Seminar Hall.jpg" alt="Seminar Hall" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/Strategic Location.jpg" alt="Strategic Location" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            <img src="gallery/TSAP Building.jpg" alt="TSAP Building" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                        </div>
+                    </div>
+                    </div>
+                    <!-- Desktop track: 2 pages x 8 images (4 top + 4 bottom) -->
+                    <div id="campusTrackDesktop" class="hidden md:block" style="overflow:hidden; width:100%;">
+                        <div id="campusDesktopInner" style="display:flex; transition:transform 0.4s ease; width:100%;">
+                            <div style="min-width:100%; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(2,1fr); gap:4px;">
+                                <img src="gallery/Devanagri Calligraphy Workshop.jpg" alt="Devanagri Calligraphy Workshop" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Drafting Studio.jpg" alt="Drafting Studio" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Drawing Studios.jpg" alt="Drawing Studios" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Hands on Pottery Workshop.jpg" alt="Hands on Pottery Workshop" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Indoor Sports Facilities.jpg" alt="Indoor Sports Facilities" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Library.jpg" alt="Library" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Outdoor Sports Facilities 2.jpg" alt="Outdoor Sports Facilities 2" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Outdoor Sports Facilities.jpg" alt="Outdoor Sports Facilities" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            </div>
+                            <div style="min-width:100%; display:grid; grid-template-columns:repeat(4,1fr); grid-template-rows:repeat(2,1fr); gap:4px;">
+                                <img src="gallery/Photo_1 (1).jpg" alt="Campus Photo 1" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Photo_2 (1).jpg" alt="Campus Photo 2" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Photo_3 (1).jpg" alt="Campus Photo 3" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Photo_4 (1).jpg" alt="Campus Photo 4" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Photo_5 (1).jpg" alt="Campus Photo 5" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Seminar Hall.jpg" alt="Seminar Hall" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/Strategic Location.jpg" alt="Strategic Location" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                                <img src="gallery/TSAP Building.jpg" alt="TSAP Building" style="width:100%; aspect-ratio:16/9; object-fit:cover;">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Next Button -->
+                <button onclick="campusNext()" style="position:absolute; right:-20px; top:50%; transform:translateY(-50%); z-index:99; background:#ecaa3d; border:none; border-radius:50%; width:44px; height:44px; cursor:pointer; display:flex; align-items:center; justify-content:center; box-shadow:0 2px 8px rgba(0,0,0,0.3);">
+                    <svg width="20" height="20" fill="none" stroke="#3e2218" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 5l7 7-7 7"/></svg>
+                </button>
+            </div>
+
+            <script>
+                var campusPageMobile = 0;
+                var campusPageDesktop = 0;
+                function campusNext() {
+                    if (window.innerWidth < 768) {
+                        campusPageMobile = (campusPageMobile + 1) % 4;
+                        document.getElementById('campusTrackMobile').style.transform = 'translateX(-' + (campusPageMobile * 100) + '%)';
+                    } else {
+                        campusPageDesktop = (campusPageDesktop + 1) % 2;
+                        document.getElementById('campusDesktopInner').style.transform = 'translateX(-' + (campusPageDesktop * 100) + '%)';
+                    }
+                }
+                function campusPrev() {
+                    if (window.innerWidth < 768) {
+                        campusPageMobile = (campusPageMobile - 1 + 4) % 4;
+                        document.getElementById('campusTrackMobile').style.transform = 'translateX(-' + (campusPageMobile * 100) + '%)';
+                    } else {
+                        campusPageDesktop = (campusPageDesktop - 1 + 2) % 2;
+                        document.getElementById('campusDesktopInner').style.transform = 'translateX(-' + (campusPageDesktop * 100) + '%)';
+                    }
+                }
+            </script>
+
+        </div>
+<hr class="border-[#3e2218] border-t-2">
+    </div>
+</section>
+
+    <!-- SECTION 3 - Why MArch Patch -->
+   <section class="relative w-full pt-2 pb-20 lg:pt-0 lg:pb-28 overflow-hidden">
+    
+    <div class="absolute inset-0 z-0">
+        <img src="assets/Why MArch Patch.png" alt="TSAP Blueprint Background" class="w-full h-full object-cover">
+    </div>
+
+    <div class="relative z-10 w-full max-w-[1400px] mx-auto px-6 md:px-12 flex flex-col gap-8">
+        
+        <div class="w-full">
+            <div class="text-center mb-10 flex flex-col items-center mt-2">
+                <div class="w-fit mb-6">
+                    <h2 class="text-[#ecaa3d] font-bold uppercase tracking-wide" style="font-size:clamp(1.5rem,2.5vw,3rem);">WHY &amp; M.ARCH</h2>
+                    <div class="h-[2px] bg-[#3e2218] w-full"></div>
+                </div>
+                <p class="text-[#3e2218] text-sm md:text-base max-w-5xl leading-relaxed text-center">
+                    Master of Architecture (M.Arch.) in Real Estate Development at Thakur School of Architecture & Planning (TSAP) is a 2-year full-time postgraduate programme that combines architectural design, real estate, finance, and urban management to address complex development challenges.
+                </p>
+            </div>
+
+            <div class="flex flex-col gap-6 max-w-5xl mx-auto">
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <img src="/why march/1.png" alt="Urban Systems" class="flip-card-front w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                            <img src="/why march/1b.png" alt="Urban Systems Back" class="flip-card-back w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <img src="why march/2.png" alt="Finance & Market Analysis" class="flip-card-front w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                            <img src="why march/2b.png" alt="Finance Back" class="flip-card-back w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <img src="why march/3.png" alt="Studios & Capstone" class="flip-card-front w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                            <img src="why march/3b.png" alt="Studios Back" class="flip-card-back w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                        </div>
+                    </div>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-6 w-full md:w-2/3 mx-auto">
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <img src="why march/4.png" alt="Project Management & Technology" class="flip-card-front w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                            <img src="why march/4b.png" alt="Project Back" class="flip-card-back w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                        </div>
+                    </div>
+                    <div class="flip-card">
+                        <div class="flip-card-inner">
+                            <img src="why march/5.png" alt="Industry Engagement" class="flip-card-front w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                            <img src="why march/5b.png" alt="Industry Back" class="flip-card-back w-full h-auto object-cover rounded shadow-lg border border-gray-800">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-[#3e2218] border-t-2">
+
+        <div class="w-full flex flex-col items-center">
+            <div class="w-fit mb-6">
+                <h2 class="text-[#ecaa3d] font-bold uppercase tracking-wide" style="font-size:clamp(1.5rem,2.5vw,3rem);">TSAP PEDAGOGY</h2>
+                <div class="h-[2px] bg-[#3e2218] w-full"></div>
+            </div>
+            
+            <div class="flex flex-col md:flex-row items-center justify-center gap-6 w-full max-w-6xl">
+                <div class="flex gap-4 w-full md:w-1/4">
+                    <img src="https://placehold.co/400x400/1a1a1a/ffffff?text=Image+1" alt="Pedagogy 1" class="w-1/2 aspect-square object-cover border-2 border-gray-700">
+                    <img src="https://placehold.co/400x400/1a1a1a/ffffff?text=Image+2" alt="Pedagogy 2" class="w-1/2 aspect-square object-cover border-2 border-gray-700">
+                </div>
+                
+                <div class="w-full md:w-1/2">
+                    <img src="https://placehold.co/800x600/1a1a1a/ffffff?text=Main+Pedagogy+Image" alt="Main Pedagogy" class="w-full aspect-video md:aspect-[4/3] object-cover border-2 border-gray-700">
+                </div>
+
+                <div class="flex gap-4 w-full md:w-1/4">
+                    <img src="https://placehold.co/400x400/1a1a1a/ffffff?text=Image+3" alt="Pedagogy 3" class="w-1/2 aspect-square object-cover border-2 border-gray-700">
+                    <img src="https://placehold.co/400x400/1a1a1a/ffffff?text=Image+4" alt="Pedagogy 4" class="w-1/2 aspect-square object-cover border-2 border-gray-700">
+                </div>
+            </div>
+        </div>
+
+        <hr class="border-[#3e2218] border-t-2">
+
+        <div class="w-full">
+            <div class="flex flex-col lg:flex-row gap-12 max-w-6xl mx-auto items-start">
+                
+                <div class="w-full lg:w-1/2">
+                    <div class="w-fit mb-6">
+                        <h2 class="text-[#ecaa3d] font-bold uppercase tracking-wide" style="font-size:clamp(1.5rem,2.5vw,3rem);">STUDENT ACCOMMODATION</h2>
+                        <div class="h-[2px] bg-[#3e2218] w-full"></div>
+                    </div>
+                    
+                    <div class="space-y-6 text-[#3e2218] text-sm md:text-base">
+                        <p class="leading-relaxed text-justify">
+                            <strong class="text-[#3e2218] underline underline-offset-4 decoration-[#3e2218] block mb-1">Accommodation Facility:</strong>
+                            A home that blends comfort, convenience, and modern student living. Thoughtfully planned spaces, practical amenities, and <strong class="text-[#3e2218]">24×7 security</strong> make life safe and hassle-free.
+                        </p>
+                        
+                        <p class="leading-relaxed text-justify">
+                            <strong class="text-[#3e2218] underline underline-offset-4 decoration-[#3e2218] block mb-1">Rooms:</strong>
+                            Air-conditioned, bed with mattress, wardrobe, overhead storage, study table, window curtains
+                        </p>
+
+                        <p class="leading-relaxed text-justify">
+                            <strong class="text-[#3e2218] underline underline-offset-4 decoration-[#3e2218] block mb-1">Living Made Easy:</strong>
+                            Refrigerator, microwave, water purifier, geyser, washing machine, dining space
+                        </p>
+
+                        <p class="leading-relaxed text-justify">
+                            <strong class="text-[#3e2218] underline underline-offset-4 decoration-[#3e2218] block mb-1">Connected &amp; Secure:</strong>
+                            WiFi ready, 24×7 security with CCTV, lady security, elevator access
+                        </p>
+
+                        <p class="leading-relaxed">
+                            <strong class="text-[#3e2218] underline underline-offset-4 decoration-[#3e2218] block mb-1">Anti-Ragging Details:</strong>
+                            <a href="http://www.tsapmumbai.in" target="_blank" rel="noopener noreferrer" class="text-[#3e2218] underline hover:text-[#ecaa3d] transition-colors">www.tsapmumbai.in</a>
+                        </p>
+                    </div>
+                </div>
+
+                <div class="w-full lg:w-1/2 grid grid-cols-2 grid-rows-3 gap-2 border-4 border-[#3e2218] self-start" style="margin-top: clamp(2rem, 5vw, 7rem); height: clamp(300px, 40vw, 520px);">
+                    <img src="/assets/building.jpeg" alt="Accommodation Building" class="w-full h-full object-cover row-span-3 border border-gray-700">
+                    <img src="/assets/hostel.jpeg" alt="Accommodation Room" class="w-full h-full object-cover border border-gray-700">
+                    <img src="/assets/room.jpeg" alt="Accommodation Living Area" class="w-full h-full object-cover border border-gray-700">
+                    <img src="/assets/gym.png" alt="Accommodation Living Area" class="w-full h-full object-cover border border-gray-700">
+                </div>
+
+            </div>
+        </div>
+
+    </div>
+</section>
+    <!-- SECTION 4 - Admissions -->
+    <section>
+        <img src="assets/admissions.png" class="w-full block hidden md:block" style="height: clamp(400px, 56vw, 100vh); object-fit: cover;">
+        <img src="assets/Admission Process Mobile.webp" class="w-full block md:hidden" style="object-fit: cover;">
+    </section>
+  <!-- SECTION 5 - footer -->
+   <section class="w-full flex flex-col bg-white">
+    
+    <div class="w-full bg-[#d8973c] py-5 md:py-7 relative z-20 shadow-md mt-10">
+        <h2 class="text-center text-brown font-bold uppercase tracking-wide px-4" style="font-size:clamp(1rem,2vw,2.25rem);">
+            REDEFINE REAL ESTATE WITH SUSTAINABLE ARCHITECTURE
+        </h2>
+    </div>
+
+    <div class="relative w-full py-16 md:py-24 flex items-center overflow-hidden">
+        
+        <img src="assets/Footer Patch@.png" class="absolute inset-0 w-full h-full object-cover z-0 block " alt="Footer Pattern">
+
+        <div class="relative z-10 w-full max-w-[1200px] mx-auto px-6 md:px-12 flex flex-col md:flex-row items-center md:items-start justify-between gap-12">
+            
+            <div class="w-full md:w-1/2 flex justify-center md:justify-start lg:pl-10">
+                <img src="assets/logoo.png" alt="TSAP Logo" style="width:clamp(10rem,18vw,17.5rem);" class="h-auto object-contain drop-shadow-lg">
+            </div>
+
+            <div class="w-full md:w-1/2 flex flex-col gap-5 text-[#3e2218] text-sm md:text-base">
+                
+                <div class="flex flex-col">
+                    <strong class="font-bold text-lg mb-1">Address</strong>
+                    <p class="leading-snug">
+                        Thakur School of Architecture and Planning (TSAP)<br>
+                        Thakur Shyamnarayan Marg,<br>
+                        Thakur Village, Kandivali (E),<br>
+                        Mumbai – 400101, Maharashtra, India
+                    </p>
+                </div>
+
+                <div class="flex flex-col">
+                    <strong class="font-bold text-lg mb-1">Phone</strong>
+                    <p>022 2884 4099 / 022 67208001 / 002</p>
+                </div>
+
+                <div class="flex flex-col">
+                    <strong class="font-bold text-lg mb-1">WhatsApp</strong>
+                    <p>+91 9321656571</p>
+                </div>
+
+                <div class="flex flex-col">
+                    <strong class="font-bold text-lg mb-1">Email</strong>
+                    <a href="mailto:tsap@thakureducation.org" class="hover:text-[#d8973c] transition-colors font-medium">tsap@thakureducation.org</a>
+                </div>
+
+                <div class="flex flex-col">
+                    <strong class="font-bold text-lg mb-1">Website</strong>
+                    <a href="http://www.tsapmumbai.in" target="_blank" rel="noopener noreferrer" class="hover:text-[#d8973c] transition-colors font-medium">www.tsapmumbai.in</a>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <div class="w-full h-5 bg-[#3e2218] relative z-20"></div>
+
+</section>
+<style>
+    .logo-slot-wrap {
+        border: 1px solid #e1a336;
+        padding: 1rem;
+        width: 100%;
+        overflow: hidden;
+        position: relative;
+    }
+    .logo-slot-track {
+        display: flex;
+        flex-direction: column;
+        transition: transform 0.5s cubic-bezier(.4,0,.2,1);
+    }
+    .logo-slot {
+        width: 8.75rem;
+        height: 4.375rem;
+        position: relative;
+        flex-shrink: 0;
+    }
+    .logo-slot img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+        position: absolute;
+        top: 0; left: 0;
+    }
+</style>
+<script>
+    function refreshMobileCaptcha() {
+        var chars = 'abcdefghijklmnopqrstuvwxyz0123456789';
+        var code = '';
+        for (var i = 0; i < 6; i++) code += chars[Math.floor(Math.random() * chars.length)];
+        document.getElementById('mobile-captcha-text').textContent = code;
+    }
+</script>
+<script>
+(function () {
+    var colA = [
+        'recruiters/Asset 305@2x.png','recruiters/Asset 306@2x.png',
+        'recruiters/Asset 307@2x.png','recruiters/Asset 308@2x.png',
+        'recruiters/Asset 309@2x.png','recruiters/Asset 310@2x.png',
+        'recruiters/Asset 311@2x.png','recruiters/Asset 312@2x.png',
+        'recruiters/Asset 313@2x.png','recruiters/Asset 314@2x.png',
+        'recruiters/Asset 315@2x.png','recruiters/Asset 316@2x.png'
+    ];
+    var colB = [
+        'recruiters/Asset 317@2x.png','recruiters/Asset 318@2x.png',
+        'recruiters/Asset 319@2x.png','recruiters/Asset 320@2x.png',
+        'recruiters/Asset 321@2x.png','recruiters/Asset 322@2x.png',
+        'recruiters/Asset 323@2x.png','recruiters/Asset 324@2x.png',
+        'recruiters/Asset 325@2x.png','recruiters/Asset 326@2x.png',
+        'recruiters/Asset 327@2x.png','recruiters/Asset 328@2x.png'
+    ];
+
+    function initColumn(wrapId, logos) {
+        var wrap = document.getElementById(wrapId);
+        if (!wrap) return;
+
+        var slotCount = window.innerWidth < 768 ? 3 : 5;
+        var slotH = wrap.querySelector('.logo-slot').offsetHeight + 20; // slot height + gap
+
+        // Build a track inside the wrap
+        var track = document.createElement('div');
+        track.className = 'logo-slot-track';
+
+        // Fill track with all logos + clone first 4 for seamless loop
+        var extended = logos.concat(logos.slice(0, slotCount));
+        extended.forEach(function (src) {
+            var slot = document.createElement('div');
+            slot.className = 'logo-slot';
+            var img = document.createElement('img');
+            img.src = src;
+            img.alt = 'Logo';
+            slot.appendChild(img);
+            track.appendChild(slot);
+        });
+
+        // Clear original slots and insert track
+        wrap.innerHTML = '';
+        wrap.appendChild(track);
+
+        // Set wrap height to show exactly 4 slots
+        wrap.style.height = (slotH * slotCount) + 'px';
+        wrap.style.alignItems = 'center';
+
+        var current = 0;
+        var total = logos.length;
+
+        setInterval(function () {
+            current += slotCount;
+            track.style.transition = 'transform 0.5s cubic-bezier(.4,0,.2,1)';
+            track.style.transform = 'translateY(-' + (current * slotH) + 'px)';
+
+            if (current >= total) {
+                setTimeout(function () {
+                    track.style.transition = 'none';
+                    current = 0;
+                    track.style.transform = 'translateY(0)';
+                }, 520);
+            }
+        }, 2000);
+    }
+
+    window.addEventListener('load', function () {
+        initColumn('colA', colA);
+        initColumn('colB', colB);
+    });
+})();
+</script>
+</body>
+</html>
